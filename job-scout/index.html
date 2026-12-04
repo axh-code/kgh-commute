@@ -94,8 +94,7 @@
     background: rgba(255,253,247,.62); border: 1px solid var(--line); border-radius: 0;
     padding: 9px 11px; -webkit-appearance: none; appearance: none;
   }
-  textarea.field { min-height: 92px; resize: vertical; }
-  textarea.field.tall { min-height: 150px; }
+  textarea.field { min-height: 150px; resize: vertical; }
   textarea.field.short { min-height: 0; resize: none; overflow: hidden; }
   .stack { display: block; margin-top: 12px; }
   .stack .field { margin-top: 5px; }
@@ -147,58 +146,63 @@
       <div class="divider"></div>
 
       <section class="pane">
-        <div class="pair" style="margin-top:0">
-          <label><span class="kick">Your name</span>
-            <input class="field" type="text" name="your_name" data-label="From" autocomplete="name" required></label>
-          <label><span class="kick">Pay you are aiming for</span>
-            <input class="field" type="text" name="pay" data-label="Pay I am aiming for"></label>
-        </div>
-        <label class="stack"><span class="kick">Where you could work from</span>
-          <textarea class="field short" rows="1" name="location" data-label="Where I could work from"></textarea></label>
-        <label class="stack"><span class="kick">Level of role you want</span>
-          <textarea class="field short" rows="1" name="level" data-label="Level of role I want"></textarea></label>
+        <label><span class="kick">Your name</span>
+          <input class="field" style="margin-top:5px" type="text" name="your_name" data-label="From" autocomplete="name" required></label>
+        <label class="stack"><span class="kick">Money you're trying to make</span>
+          <textarea class="field short" rows="2" name="pay" data-label="Money I'm trying to make"></textarea></label>
+        <label class="stack"><span class="kick">Where you could work</span>
+          <textarea class="field short" rows="2" name="location" data-label="Where I could work"></textarea></label>
+        <label class="stack"><span class="kick">Level of role you're looking for</span>
+          <textarea class="field short" rows="2" name="level" data-label="Level of role I'm looking for"></textarea></label>
       </section>
 
       <div class="divider"></div>
 
       <section class="pane">
-        <label class="q" for="f_work">Tell me about your work so far and where you are now.</label>
-        <textarea class="field tall" id="f_work" name="work_so_far" data-label="My work so far"></textarea>
+        <label class="q" for="f_career">Tell me about your career journey so far.</label>
+        <textarea class="field" id="f_career" name="career" data-label="Career journey so far"></textarea>
       </section>
 
       <div class="divider"></div>
 
       <section class="pane">
-        <label class="q" for="f_likes">What do you like about it, and what do you want to get away from?</label>
-        <textarea class="field tall" id="f_likes" name="likes_dislikes" data-label="What I like and what I want to get away from"></textarea>
+        <label class="q" for="f_likes">What do you like about the jobs that you've done? What do you not like?</label>
+        <textarea class="field" id="f_likes" name="likes" data-label="What I like and don't like about the jobs I've done"></textarea>
       </section>
 
       <div class="divider"></div>
 
       <section class="pane">
-        <label class="q" for="f_outside">What do you do outside work that you lose yourself in?</label>
-        <textarea class="field tall" id="f_outside" name="outside_work" data-label="Outside work"></textarea>
+        <label class="q" for="f_outside">What are your favorite things to do outside of work?</label>
+        <textarea class="field" id="f_outside" name="outside" data-label="Favorite things outside of work"></textarea>
       </section>
 
       <div class="divider"></div>
 
       <section class="pane">
-        <label class="q" for="f_next">What have you thought about doing next?</label>
-        <textarea class="field tall" id="f_next" name="next_ideas" data-label="What I have thought about doing next"></textarea>
+        <label class="q" for="f_learn">What do you like to read and learn about?</label>
+        <textarea class="field" id="f_learn" name="learn" data-label="What I like to read and learn about"></textarea>
       </section>
 
       <div class="divider"></div>
 
       <section class="pane">
-        <label class="q" for="f_admire">Which companies do you admire?</label>
-        <textarea class="field" id="f_admire" name="admire" data-label="Companies I admire"></textarea>
+        <label class="q" for="f_next">Tell me all the ideas that you've had of what you could do next.</label>
+        <textarea class="field" id="f_next" name="next" data-label="Ideas for what I could do next"></textarea>
+      </section>
+
+      <div class="divider"></div>
+
+      <section class="pane">
+        <label class="q" for="f_companies">Are there any companies you've come across that you think are really cool?</label>
+        <textarea class="field" id="f_companies" name="companies" data-label="Companies I think are really cool"></textarea>
       </section>
 
       <div class="divider"></div>
 
       <section class="pane">
         <label class="q" for="f_else">Anything else on your mind?</label>
-        <textarea class="field" id="f_else" name="anything_else" data-label="Anything else"></textarea>
+        <textarea class="field" id="f_else" name="else" data-label="Anything else"></textarea>
       </section>
     </div>
   </main>
