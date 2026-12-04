@@ -96,6 +96,9 @@
   }
   textarea.field { min-height: 92px; resize: vertical; }
   textarea.field.tall { min-height: 150px; }
+  textarea.field.short { min-height: 0; resize: none; overflow: hidden; }
+  .stack { display: block; margin-top: 12px; }
+  .stack .field { margin-top: 5px; }
   .field::placeholder { color: #a0947f; }
   .field:focus-visible { outline: 2px solid var(--shu); outline-offset: 1px; background: rgba(255,253,247,.9); }
 
@@ -144,8 +147,16 @@
       <div class="divider"></div>
 
       <section class="pane">
-        <label><span class="kick">Your name</span>
-          <input class="field" style="margin-top:5px" type="text" name="your_name" data-label="From" autocomplete="name" required></label>
+        <div class="pair" style="margin-top:0">
+          <label><span class="kick">Your name</span>
+            <input class="field" type="text" name="your_name" data-label="From" autocomplete="name" required></label>
+          <label><span class="kick">Pay you are aiming for</span>
+            <input class="field" type="text" name="pay" data-label="Pay I am aiming for"></label>
+        </div>
+        <label class="stack"><span class="kick">Where you could work from</span>
+          <textarea class="field short" rows="1" name="location" data-label="Where I could work from"></textarea></label>
+        <label class="stack"><span class="kick">Level of role you want</span>
+          <textarea class="field short" rows="1" name="level" data-label="Level of role I want"></textarea></label>
       </section>
 
       <div class="divider"></div>
@@ -181,22 +192,6 @@
       <section class="pane">
         <label class="q" for="f_admire">Which companies do you admire?</label>
         <textarea class="field" id="f_admire" name="admire" data-label="Companies I admire"></textarea>
-      </section>
-
-      <div class="divider"></div>
-
-      <section class="pane">
-        <label class="q" for="f_where">Where can you work?</label>
-        <textarea class="field" id="f_where" name="location" data-label="Where I can work"></textarea>
-        <label style="margin-top:12px"><span class="kick">Lowest pay you would take (optional)</span>
-          <input class="field" style="margin-top:5px" type="text" name="comp_floor" data-label="Lowest pay I would take" placeholder="A rough number"></label>
-      </section>
-
-      <div class="divider"></div>
-
-      <section class="pane">
-        <label class="q" for="f_level">Where are you experienced, and where would you be a beginner?</label>
-        <textarea class="field" id="f_level" name="seniority" data-label="Where I am experienced and where I am a beginner"></textarea>
       </section>
 
       <div class="divider"></div>
@@ -249,6 +244,10 @@
       try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) {}
     }, 400);
   });
+
+  /* short boxes grow to fit what is typed */
+  function fit(el){ el.style.height="auto"; el.style.height=(el.scrollHeight+2)+"px"; }
+  Array.prototype.forEach.call(form.querySelectorAll("textarea.short"), function(el){ fit(el); el.addEventListener("input", function(){ fit(el); }); });
 
   function compose(){
     var out = ["Job Scout answers"];
