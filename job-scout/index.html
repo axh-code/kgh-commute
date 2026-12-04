@@ -95,6 +95,7 @@
     padding: 9px 11px; -webkit-appearance: none; appearance: none;
   }
   textarea.field { min-height: 92px; resize: vertical; }
+  textarea.field.tall { min-height: 150px; }
   .field::placeholder { color: #a0947f; }
   .field:focus-visible { outline: 2px solid var(--shu); outline-offset: 1px; background: rgba(255,253,247,.9); }
 
@@ -154,84 +155,59 @@
       <div class="divider"></div>
 
       <section class="pane">
-        <label class="q" for="f_why">Where are you now, and why are you looking?</label>
-        <span class="hint">Your current work, what is wearing on you, and what better would feel like.</span>
-        <textarea class="field" id="f_why" name="why_looking" data-label="Where I am now and why I'm looking"></textarea>
+        <label class="q" for="f_work">Tell me about your work so far and where you are now.</label>
+        <span class="hint">The jobs you have had, what you do today, and how it has gone.</span>
+        <textarea class="field tall" id="f_work" name="work_so_far" data-label="My work so far"></textarea>
       </section>
 
       <div class="divider"></div>
 
       <section class="pane">
-        <label class="q" for="f_energy">What work has energized you?</label>
-        <span class="hint">Projects, moments or kinds of problems where you lost track of time.</span>
-        <textarea class="field" id="f_energy" name="energized" data-label="What has energized me"></textarea>
+        <label class="q" for="f_likes">What do you like about it, and what do you want to get away from?</label>
+        <span class="hint">The parts that feel good, the parts that wear on you, and why.</span>
+        <textarea class="field tall" id="f_likes" name="likes_dislikes" data-label="What I like and what I want to get away from"></textarea>
       </section>
 
       <div class="divider"></div>
 
       <section class="pane">
-        <label class="q" for="f_drain">What has drained you?</label>
-        <span class="hint">The things you want to get away from.</span>
-        <textarea class="field" id="f_drain" name="drained" data-label="What has drained me"></textarea>
+        <label class="q" for="f_outside">What do you do outside work that you lose yourself in?</label>
+        <span class="hint">Hobbies, projects, anything you would happily stay up late for.</span>
+        <textarea class="field tall" id="f_outside" name="outside_work" data-label="Outside work"></textarea>
       </section>
 
       <div class="divider"></div>
 
       <section class="pane">
-        <span class="q">The practical limits</span>
-        <span class="hint">Leave any of these blank if you have no preference.</span>
-        <div class="pair">
-          <label><span class="kick">Where</span>
-            <input class="field" type="text" name="location" data-label="Location" placeholder="City, remote, either"></label>
-          <label><span class="kick">Lowest pay</span>
-            <input class="field" type="text" name="comp_floor" data-label="Lowest pay I'd take" placeholder="A rough number"></label>
-        </div>
-        <div class="pair">
-          <label><span class="kick">Company size</span>
-            <input class="field" type="text" name="company_stage" data-label="Company size" placeholder="Tiny, mid, big"></label>
-          <label><span class="kick">Dealbreakers</span>
-            <input class="field" type="text" name="dealbreakers" data-label="Dealbreakers" placeholder="Hard nos"></label>
-        </div>
+        <label class="q" for="f_next">What have you thought about doing next?</label>
+        <span class="hint">Go from the obvious to the far-fetched. Name any companies or jobs that caught your eye.</span>
+        <textarea class="field tall" id="f_next" name="next_ideas" data-label="What I have thought about doing next"></textarea>
       </section>
 
       <div class="divider"></div>
 
       <section class="pane">
-        <label class="q" for="f_drawn">Which industries or causes pull at you?</label>
-        <span class="hint">Or say you are not sure and want to be surprised.</span>
-        <textarea class="field" id="f_drawn" name="industries" data-label="Industries or causes I'm drawn to"></textarea>
+        <label class="q" for="f_where">Where can you work?</label>
+        <span class="hint">Your city, how far you would commute, and whether remote works.</span>
+        <textarea class="field" id="f_where" name="location" data-label="Where I can work"></textarea>
+        <label style="margin-top:12px"><span class="kick">Lowest pay you would take (optional)</span>
+          <input class="field" style="margin-top:5px" type="text" name="comp_floor" data-label="Lowest pay I would take" placeholder="A rough number"></label>
       </section>
 
       <div class="divider"></div>
 
       <section class="pane">
-        <label class="q" for="f_admire">Which companies and people do you admire?</label>
-        <span class="hint">Names are enough. The scout watches these companies for openings.</span>
-        <textarea class="field" id="f_admire" name="admire" data-label="Companies and people I admire"></textarea>
+        <label class="q" for="f_level">Where are you experienced, and where would you be a beginner?</label>
+        <span class="hint">Say whether entry-level is fine in the areas that are new to you.</span>
+        <textarea class="field" id="f_level" name="seniority" data-label="Where I am experienced and where I am a beginner"></textarea>
       </section>
 
       <div class="divider"></div>
 
       <section class="pane">
-        <label class="q" for="f_avoid">What should the scout never send you?</label>
-        <span class="hint">Roles, industries or kinds of company to steer clear of.</span>
-        <textarea class="field" id="f_avoid" name="avoid" data-label="Never send me"></textarea>
-      </section>
-
-      <div class="divider"></div>
-
-      <section class="pane">
-        <label class="q" for="f_level">Where are you experienced, and where would you start over?</label>
-        <span class="hint">For example: senior in one field, but open to a junior role in another.</span>
-        <textarea class="field" id="f_level" name="seniority" data-label="Experience and where I'd start over"></textarea>
-      </section>
-
-      <div class="divider"></div>
-
-      <section class="pane">
-        <label class="q" for="f_spark">Anything that lit you up lately?</label>
-        <span class="hint">Something you read, used, heard or built, or an idea you keep returning to.</span>
-        <textarea class="field" id="f_spark" name="inspiration" data-label="What lit me up lately"></textarea>
+        <label class="q" for="f_else">Anything else on your mind?</label>
+        <span class="hint">Whatever did not fit above.</span>
+        <textarea class="field" id="f_else" name="anything_else" data-label="Anything else"></textarea>
       </section>
     </div>
   </main>
